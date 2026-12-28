@@ -118,10 +118,6 @@ I enjoy building useful digital products, solving real-world problems, and turni
 
 <div align="center">
 
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=ajuice24&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true" alt="Ajmal's GitHub statistics" />
-
-<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ajuice24&layout=compact&theme=tokyonight&hide_border=true" alt="Most used programming languages" />
-
 <br />
 
 <img src="https://streak-stats.demolab.com?user=ajuice24&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
