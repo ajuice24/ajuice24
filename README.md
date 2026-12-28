@@ -1,4 +1,4 @@
- <div align="center">
+<div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Ajmal%20Ahmed&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Building%20for%20the%20Web&descAlignY=58&descSize=17" width="100%" />
 
@@ -156,9 +156,9 @@ I enjoy building useful digital products, solving real-world problems, and turni
 
 ## 🤝 Let's Connect
 
-I'm always open to connecting with developers, exchanging ideas, collaborating on interesting projects, and exploring new opportunities.
-
 <div align="center">
+
+I'm always happy to connect, collaborate, and build something meaningful.
 
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-LET'S%20CONNECT-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/)
 
@@ -166,31 +166,19 @@ I'm always open to connecting with developers, exchanging ideas, collaborating o
 
 <br />
 
+<img src="https://komarev.com/ghpvc/?username=ajuice24&label=PROFILE%20VIEWS&color=203a43&style=flat" alt="Profile views" />
+
+<br /><br />
+
+**Thanks for stopping by!** 👋
+
 *Have an interesting idea? Let's build something.*
 
 </div>
 
 ---
 
-## 🏙️ My GitHub in 3D
-
 <div align="center">
-
-<img
-  src="https://raw.githubusercontent.com/ajuice24/ajuice24/main/profile-3d-contrib/profile-night-green.svg"
-  width="100%"
-  alt="Ajmal's 3D GitHub contribution landscape"
-/>
-
-</div>
-
----
-
-<div align="center">
-
-### Thanks for stopping by! 👋
-
-*Made with curiosity, creativity, and lots of ☕*
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=100&section=footer" width="100%" />
 
