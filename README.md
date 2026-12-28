@@ -1,17 +1,17 @@
-<!--
-  AJMAL | GitHub Profile README
-  GitHub: ajuice24
--->
-
+ 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0f172a,50:164e63,100:0f172a&text=Ajmal&fontSize=65&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Maldives&descSize=17&descAlignY=58&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Ajmal%20Ahmed&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Building%20for%20the%20Web&descAlignY=58&descSize=17" width="100%" />
 
-### Building digital experiences, one commit at a time.
+# Hi, I'm Ajmal 👋
 
-[![GitHub](https://img.shields.io/badge/GitHub-ajuice24-181717?style=flat-square&logo=github)](https://github.com/ajuice24)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:ajmalpomp124@gmail.com)
+### Full-Stack Developer from the Maldives 🇲🇻
+
+I enjoy building useful digital products, solving real-world problems, and turning ideas into reliable web applications.
+
+[![Portfolio](https://img.shields.io/badge/GitHub-ajuice24-181717?style=for-the-badge&logo=github)](https://github.com/ajuice24)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/)
+[![Email](https://img.shields.io/badge/Email-Say%20Hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ajmalpomp124@gmail.com)
 
 </div>
 
@@ -19,121 +19,98 @@
 
 ## 👨‍💻 About Me
 
-Hey! I'm **Ajmal**, a Full-Stack Developer from the Maldives 🇲🇻.
-
-I enjoy turning ideas into functional, well-designed digital products. My work spans frontend engineering, backend development, API architecture, database design, and everything in between.
-
-Currently working at **MindCo**, building digital solutions and platforms, including government-focused web applications.
-
-Previously, I worked at **Loopcraft**, contributing to 15+ projects and gaining experience across different products and technologies.
-
-A little more about me:
-
-- 💼 Full-Stack Developer at MindCo
-- 🎓 Computer Science graduate from Maldives National University
-- 🚀 Experienced in building and shipping 15+ projects
-- 🧩 Interested in scalable architectures and clean code
-- 🌌 Love experimenting with 3D web experiences and creative development
-- 🌱 Always learning, building, and exploring new technologies
+- 💻 Full-stack developer focused on building modern web applications.
+- 🏢 Currently working at **MindCo**, building digital solutions and platforms for government services.
+- 🚀 Previously worked at **Loopcraft**, contributing to 15+ projects.
+- 🎓 Computer Science graduate from **The Maldives National University**.
+- 🌱 Currently exploring modern full-stack architecture, backend systems, and scalable applications.
+- 🧠 Interested in clean architecture, developer experience, and solving practical problems through technology.
 
 ---
 
-## ⚡ Technologies & Tools
+## 🛠️ Tech Stack
 
-The tools I use to bring ideas to life.
-
-### Frontend Development
+### Frontend
 
 <p>
-<img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,html,css" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind" />
 </p>
 
-### Backend & Databases
+### Backend & Database
 
 <p>
-<img src="https://skillicons.dev/icons?i=nodejs,laravel,postgres,mysql,prisma" />
+  <img src="https://skillicons.dev/icons?i=nodejs,laravel,postgres,mysql,prisma" />
 </p>
 
-### CMS & Infrastructure
+### Tools & Platforms
 
 <p>
-<img src="https://skillicons.dev/icons?i=docker,git,github,linux,vercel" />
+  <img src="https://skillicons.dev/icons?i=docker,git,github,linux,vercel,vscode" />
 </p>
 
-### Mobile & Creative Development
+### Other Technologies
 
 <p>
-<img src="https://skillicons.dev/icons?i=react,threejs,blender" />
+  <img src="https://skillicons.dev/icons?i=threejs,blender,react" />
 </p>
-
-**Currently exploring:** TanStack Start · Hono · Drizzle ORM · Modern full-stack architecture
 
 ---
 
-## 🚀 Selected Projects
-
-A few projects I've worked on and enjoyed building.
+## 🚀 Featured Projects
 
 <table>
-<tr>
-<td width="50%" valign="top">
-
-### 🌌 Space Explorer
-
-[**Explore Project ↗**](https://space-explorerr.vercel.app/)
-
-An interactive 3D space experience bringing the universe to the browser through immersive visuals and animations.
-
-`Next.js` `React` `TypeScript` `Three.js`
-
-</td>
-<td width="50%" valign="top">
-
-### 🏥 IGMH
-
-[**Visit Website ↗**](https://www.igmh.gov.mv/)
-
-A healthcare website providing information about hospital services, doctors, and facilities, powered by a content management system.
-
-`Next.js` `React` `Payload CMS`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🐟 From Maldives
-
-[**Visit Website ↗**](https://frommaldives.mv/)
-
-A digital platform for the Maldives fisheries sector, featuring products, industry information, and articles.
-
-`Next.js` `React` `Payload CMS`
-
-</td>
-<td width="50%" valign="top">
-
-### 🏝️ Ataraxis Grand & Spa
-
-[**Visit Website ↗**](https://www.ataraxisgrandandspa.com/)
-
-A hospitality platform showcasing accommodation, diving experiences, tour packages, and guest services.
-
-`Next.js` `Payload CMS`
-
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
-
-### 🚨 Sahana — Disaster Management App
-
-A university final-year project focused on disaster and emergency management. Designed to centralise information, resources, and communication to support disaster response.
-
-`React` `Laravel` `PostgreSQL` `Tailwind CSS`
-
-</td>
-</tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌌 Space Explorer</h3>
+      <a href="https://space-explorerr.vercel.app/">
+        <img src="https://image.thum.io/get/width/900/crop/600/https://space-explorerr.vercel.app/" width="100%" alt="Space Explorer preview" />
+      </a>
+      <p>An interactive 3D space simulation that explores space through immersive visual experiences.</p>
+      <p><strong>Tech:</strong> Next.js, React, TypeScript, Three.js</p>
+      <a href="https://space-explorerr.vercel.app/">Live Demo →</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🏥 IGMH</h3>
+      <a href="https://www.igmh.gov.mv/">
+        <img src="https://image.thum.io/get/width/900/crop/600/https://www.igmh.gov.mv/" width="100%" alt="IGMH website preview" />
+      </a>
+      <p>A healthcare website providing information about services, doctors, facilities, and hospital resources, supported by a CMS.</p>
+      <p><strong>Tech:</strong> Next.js, React, Payload CMS</p>
+      <a href="https://www.igmh.gov.mv/">Visit Website →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🐟 From Maldives</h3>
+      <a href="https://frommaldives.mv/">
+        <img src="https://image.thum.io/get/width/900/crop/600/https://frommaldives.mv/" width="100%" alt="From Maldives website preview" />
+      </a>
+      <p>A digital platform showcasing the Maldives fisheries sector, including products, articles, and industry information.</p>
+      <p><strong>Tech:</strong> Next.js, React, Payload CMS</p>
+      <a href="https://frommaldives.mv/">Visit Website →</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🏝️ Ataraxis Grand & Spa</h3>
+      <a href="https://www.ataraxisgrandandspa.com/">
+        <img src="https://image.thum.io/get/width/900/crop/600/https://www.ataraxisgrandandspa.com/" width="100%" alt="Ataraxis Grand and Spa preview" />
+      </a>
+      <p>A hospitality website showcasing accommodation, diving, tours, and guest experiences.</p>
+      <p><strong>Tech:</strong> Next.js, Payload CMS</p>
+      <a href="https://www.ataraxisgrandandspa.com/">Visit Website →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🚨 Sahana App</h3>
+      <p>A disaster and emergency management platform developed as my final-year university project, focused on helping coordinate emergency-related information and response.</p>
+      <p><strong>Tech:</strong> React, Laravel, PostgreSQL, Tailwind CSS</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💡 More Projects</h3>
+      <p>I've also contributed to a variety of web applications, platforms, and digital products across different industries.</p>
+      <a href="https://github.com/ajuice24?tab=repositories">Explore my repositories →</a>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -142,13 +119,13 @@ A university final-year project focused on disaster and emergency management. De
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=ajuice24&show_icons=true&hide_border=true&theme=tokyonight&rank_icon=github" />
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=ajuice24&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true" alt="Ajmal's GitHub statistics" />
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ajuice24&layout=compact&hide_border=true&theme=tokyonight" />
+<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ajuice24&layout=compact&theme=tokyonight&hide_border=true" alt="Most used programming languages" />
 
-<br/>
+<br />
 
-<img width="70%" src="https://streak-stats.demolab.com?user=ajuice24&theme=tokyonight&hide_border=true" />
+<img src="https://streak-stats.demolab.com?user=ajuice24&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
 
 </div>
 
@@ -158,7 +135,21 @@ A university final-year project focused on disaster and emergency management. De
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ajuice24/ajuice24/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation" />
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/ajuice24/ajuice24/output/github-contribution-grid-snake-dark.svg"
+  />
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/ajuice24/ajuice24/output/github-contribution-grid-snake.svg"
+  />
+  <img
+    alt="GitHub contribution snake animation"
+    src="https://raw.githubusercontent.com/ajuice24/ajuice24/output/github-contribution-grid-snake.svg"
+    width="100%"
+  />
+</picture>
 
 </div>
 
@@ -170,11 +161,11 @@ I'm always open to connecting with developers, exchanging ideas, collaborating o
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's_Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-LET'S%20CONNECT-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/)
 
-[![Email](https://img.shields.io/badge/Email-Say_Hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ajmalpomp124@gmail.com)
+[![Email](https://img.shields.io/badge/EMAIL-SAY%20HELLO-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ajmalpomp124@gmail.com)
 
-<br/>
+<br />
 
 *Have an interesting idea? Let's build something.*
 
@@ -182,11 +173,11 @@ I'm always open to connecting with developers, exchanging ideas, collaborating o
 
 ---
 
-## 🌆 My GitHub in 3D
+## 🏙️ My GitHub in 3D
 
 <div align="center">
 
-<img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Ajmal's 3D GitHub contribution landscape" />
+<img src="https://raw.githubusercontent.com/ajuice24/ajuice24/main/profile-3d-contrib/profile-night-green.svg" width="100%" alt="Ajmal's 3D GitHub contribution landscape" />
 
 </div>
 
@@ -194,8 +185,8 @@ I'm always open to connecting with developers, exchanging ideas, collaborating o
 
 ### Thanks for stopping by! 👋
 
-<sub>Made with curiosity, creativity, and lots of ☕</sub>
+*Made with curiosity, creativity, and lots of ☕*
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:164e63,100:0f172a&height=100&section=footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=100&section=footer" width="100%" />
 
 </div>
