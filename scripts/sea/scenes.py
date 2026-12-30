@@ -1,4 +1,4 @@
-"""The sketch: a waterline, someone fishing, a fish, a turtle, some seaweed and a few notes.
+"""The sketch: a waterline, someone fishing, a fish, a turtle, a few notes and a reef.
 
 GitHub allows one link per image, so the two links at the bottom are small images of their own.
 """
@@ -7,10 +7,11 @@ import random
 
 from .handwriting import width, write
 from .pen import sketch
+from .reef import grow, ring
 
-W, H, STRIP = 900, 514, 56
-SEA, SAND = 88, 478
-PAPER, INK, BLUE = "#fcfbf7", "#2b3137", "#1c6ea4"
+W, H, STRIP = 900, 562, 56
+SEA, SAND = 88, 524
+PAPER, INK, BLUE, RED = "#fcfbf7", "#2b3137", "#1c6ea4", "#cf4f3a"
 
 DHONI = ["-62,-15 -30,-7 12,-6 44,-14 57,-36 60,-56", "60,-56 66,-32 58,-5 40,9 -40,10 -57,1 -62,-15",
          "-30,-36 24,-37", "-25,-36 -25,-9", "19,-37 19,-8"]
@@ -22,17 +23,27 @@ TURTLE = ["38,0 27,-21 0,-29 -28,-20 -39,0 -27,20 1,28 28,20 38,0", "14,-11 -12,
           "14,-11 20,-24", "-12,-11 -17,-25", "-21,0 -38,0", "-12,11 -17,24", "14,11 20,24",
           "38,-6 50,-11 60,-2 52,8 38,6", "51,-4 52,-3", "24,-23 36,-45 18,-60 7,-29", "24,22 36,44 18,59 7,28",
           "-30,-17 -46,-28 -51,-17 -37,-7", "-30,17 -46,28 -51,17 -37,7"]
+CHICKEN_SUB = ["-50,2 -42,-14 -12,-20 14,-20 22,-30 34,-35 46,-28 49,-14 46,4 34,17 8,22 -22,20 -42,13 -50,2",     # body and head
+               "-26,-19 -24,-30 -8,-30 -6,-20", "-16,-30 -16,-42 -16,-42 -6,-42",                    # tower, periscope
+               "-50,2 -57,2", "-57,2 -63,-9 -57,-10 -57,2 -57,2 -63,13 -57,14 -57,2",                # propeller
+               "49,-20 62,-14 62,-14 48,-9"]                                                        # beak
+CHICKEN_REDS = ["23,-31 20,-42 28,-37 28,-37 33,-47 37,-37 37,-37 46,-42 44,-30", "49,-8 54,1 47,2 46,-6"]      # comb, wattle
+CHICKEN_ROUNDS = [(-26, 0, 5.5), (-6, 1, 5.5), (14, 2, 5.5), (37, -20, 4.5), (38, -20, .8)]          # three portholes and an eye
 SMALL_FISH = ["12,0 2,-6 -8,0 -16,-6 -16,-6 -15,6 -15,6 -8,0 2,6 12,0"]
 
 CSS = f"""
-path{{fill:none;stroke-linecap:round;stroke-linejoin:round}}.ink{{stroke:{INK}}}.blue{{stroke:{BLUE}}}
+path{{fill:none;stroke-linecap:round;stroke-linejoin:round}}.ink{{stroke:{INK}}}.blue{{stroke:{BLUE}}}.red{{stroke:{RED}}}
 .f1,.f2{{visibility:hidden}}
 @media(prefers-reduced-motion:no-preference){{
 @keyframes flick{{0%{{visibility:visible}}33.3%,100%{{visibility:hidden}}}}
 .f0,.f1,.f2{{visibility:hidden;animation:flick 1.2s step-end infinite}}.f1{{animation-delay:-.8s}}.f2{{animation-delay:-.4s}}
 @keyframes drift{{50%{{transform:translateX(14px)}}}}.drift{{animation:drift 9s ease-in-out infinite}}
-@keyframes bob{{50%{{transform:translateY(3px)}}}}.bob{{animation:bob 5s ease-in-out infinite}}}}
+@keyframes bob{{50%{{transform:translateY(3px)}}}}.bob{{animation:bob 5s ease-in-out infinite}}
+@keyframes cruise{{50%{{transform:translate(100px,2px)}}}}.cruise{{animation:cruise 26s ease-in-out infinite}}}}
 """
+
+
+BUBBLES = [(-76, -6, 3.5), (-86, -18, 2.5)]
 
 
 class Drawing:
@@ -68,18 +79,6 @@ def sky(mood, rng):
 
 
 STARS = [(330, 30), (394, 58), (520, 26), (560, 54), (240, 44)]
-
-
-def seaweed(rng, x, h):
-    """One week. A quiet week is a pebble."""
-    if h == 0:
-        return [[(x - 4, SAND - 1), (x - 2, SAND - 6), (x + 4, SAND - 6), (x + 6, SAND - 1)]]
-    blades, side = [], rng.choice((-1, 1))
-    for k in range(1 if h < 22 else 2 if h < 42 else 3):
-        tall, bx = h * (1 - k * .27), x + (0, -9, 9)[k]
-        count = max(round(tall / 8), 3)
-        blades.append([(bx + (side * (-1) ** i * 2.6 if i else 0), SAND - tall * i / count) for i in range(count + 1)])
-    return blades
 
 
 def rows(words, size, limit):
@@ -122,14 +121,18 @@ def page(cfg, mood, sea, weeks, total):
             y += 27
     parts += [write("Also", 36, y, size, rng, "blue"), write(award["title"], column, y, size, rng)]
 
+    sub = [sketch(CHICKEN_SUB, rng, 520, 438), sketch([ring(*c) for c in CHICKEN_ROUNDS], rng, 520, 438, width=1.9, wobble=.3),
+           sketch(CHICKEN_REDS, rng, 520, 438, colour="red"), sketch([ring(*c) for c in BUBBLES], rng, 520, 438, colour="blue", width=1.5, wobble=.4)]
+    parts.append(f'<g class="cruise">{"".join(sub)}</g>')
+
     top = max(max(c for _, c in weeks), 1)
-    gap = 826 / max(len(weeks) - 1, 1)
+    gap = 820 / max(len(weeks) - 1, 1)
     parts.append(sketch([wavy(rng, 0, 900, SAND, 2, 70)], rng))
     for i, (day, count) in enumerate(weeks):
         r = random.Random(day.isoformat())      # the same week always looks the same
-        h = 13 + 36 * math.sqrt(count / top) if count else 0
-        parts.append(sketch(seaweed(r, 36 + i * gap, h), r, colour="blue" if h else "ink", width=2 if h else 1.6, wobble=.6))
-    parts.append(write("one seaweed for every week on GitHub", 36, 503, 10.5, rng))
+        strokes, pen = grow(day, count / top, r)
+        parts.append(sketch(strokes, r, 40 + i * gap, SAND, colour=pen, width=2, wobble=.6))
+    parts.append(write("one coral for every week on GitHub, busy weeks grow bigger", 36, 551, 10.5, rng))
 
     skills = " ".join(f"{s['title']}: {', '.join(s['items'])}." for s in cfg["skills"])
     return Drawing("surface", 0, W, H, parts, f"{cfg['line']}. {skills} {award['title']}.")
