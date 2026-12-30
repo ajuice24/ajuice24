@@ -1,9 +1,15 @@
-<div align="center">
+<!-- Painted by scripts/dive.py. Change ocean.yml instead of this file. -->
+<p align="center">
+<a href="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/surface.svg"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/surface.svg" width="100%" align="top" alt="Mohamed Ajmal Ahmed, Full-stack developer at MindCo, Malé. A manta ray glides under a dhoni in the Maldives."></a>
+<a href="https://frommaldives.mv/"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/project-1.svg" width="100%" align="top" alt="From Maldives: Products and articles for the Maldives fisheries sector."></a>
+<a href="https://www.ataraxisgrandandspa.com/"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/project-2.svg" width="100%" align="top" alt="Ataraxis Grand &amp; Spa: Rooms, diving trips and tours for a hospitality brand."></a>
+<a href="https://www.igmh.gov.mv/"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/project-3.svg" width="100%" align="top" alt="IGMH: Services, doctors and facilities on a custom CMS."></a>
+<a href="https://space-explorerr.vercel.app/"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/project-4.svg" width="100%" align="top" alt="Space Explorer: A 3D space simulation in the browser, built with Three.js."></a>
+<a href="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/project-5.svg"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/project-5.svg" width="100%" align="top" alt="Sahana: Disaster and emergency management in one place. My final-year project."></a>
+<a href="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/skills.svg"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/skills.svg" width="100%" align="top" alt="What I build with: React, Next.js, TypeScript, Tailwind, React Native, Hono, PostgreSQL, Payload, Docker, Three.js."></a>
+<a href="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/award.svg"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/award.svg" width="100%" align="top" alt="Gold, MNU Robotics Hackathon. Built a cube-collector robot in 2025. Led mechanical design and control logic."></a>
+<a href="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/reef.svg"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/reef.svg" width="100%" align="top" alt="The reef grows when I code. The past weeks of GitHub contributions, drawn as a coral reef."></a>
+<a href="mailto:ajmalpomp124@gmail.com"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/contact-1.svg" width="50%" align="top" alt="Email me"></a><a href="https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/"><img src="https://raw.githubusercontent.com/ajuice24/ajuice24/ocean/contact-2.svg" width="50%" align="top" alt="LinkedIn"></a>
+</p>
 
-<a href="https://ajuice24.github.io/ajuice24/">
-<img src="https://raw.githubusercontent.com/ajuice24/ajuice24/output/vend.svg" width="100%" alt="Ajmal's Skill-O-Matic: React, Next.js, TypeScript, Tailwind, Expo, Hono, Postgres, Payload, Docker, Three.js, CCNA, Robotics. Click to order" />
-</a>
-
-**🥤 [ORDER YOUR SKILLS](https://ajuice24.github.io/ajuice24/)** · [LinkedIn](https://www.linkedin.com/in/mohamed-ajmal-5abb432b7/) · [Email](mailto:ajmalpomp124@gmail.com)
-
-</div>
+<p align="center"><sub>The light follows the time of day in Malé, and the waves follow the real sea. Sea data by <a href="https://open-meteo.com/">Open-Meteo</a>.</sub></p>

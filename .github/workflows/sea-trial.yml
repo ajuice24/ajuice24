@@ -1,0 +1,32 @@
+name: Sea trial
+
+# Paints every time of day on a pull request, so a typo in ocean.yml never reaches the page.
+# The images are attached to the run for a look before merging.
+on:
+  pull_request:
+    paths: [ocean.yml, "scripts/dive.py", "scripts/sea/**", ".github/workflows/sea-trial.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        mood: [dawn, day, dusk, night]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml
+      - run: python scripts/dive.py --mood ${{ matrix.mood }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check every image is valid SVG
+        run: python -c "import glob, xml.dom.minidom as x; f = glob.glob('dist/*.svg'); assert f; [x.parse(p) for p in f]; print(len(f), 'images')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocean-${{ matrix.mood }}
+          path: dist

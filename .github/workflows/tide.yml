@@ -1,0 +1,64 @@
+name: Tide
+
+# Repaints the ocean when the light changes in Malé (UTC+5),
+# which also brings in new coral, waves and water temperature.
+on:
+  schedule:
+    - cron: "2 0 * * *"     # 05:02 sunrise
+    - cron: "32 2 * * *"    # 07:32 daytime
+    - cron: "2 12 * * *"    # 17:02 sunset
+    - cron: "2 14 * * *"    # 19:02 night
+  workflow_dispatch:
+    inputs:
+      mood:
+        description: Light to paint
+        type: choice
+        options: [now, dawn, day, dusk, night]
+        default: now
+  push:
+    branches: [main]
+    paths: [ocean.yml, "scripts/dive.py", "scripts/sea/**", ".github/workflows/tide.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tide
+  cancel-in-progress: true
+
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml
+
+      - name: Paint the ocean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MOOD: ${{ inputs.mood }}
+        run: |
+          if [ -n "$MOOD" ] && [ "$MOOD" != "now" ]; then
+            python scripts/dive.py --mood "$MOOD"
+          else
+            python scripts/dive.py
+          fi
+
+      - name: Publish the images to the ocean branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: ocean
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save the README if ocean.yml changed it
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Repaint README" README.md
+          git push
