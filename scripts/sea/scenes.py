@@ -7,7 +7,7 @@ import random
 
 from .handwriting import width, write
 from .pen import sketch
-from .reef import grow, ring
+from .reef import grow
 
 W, H, STRIP = 900, 562, 56
 SEA, SAND = 88, 524
@@ -23,12 +23,8 @@ TURTLE = ["38,0 27,-21 0,-29 -28,-20 -39,0 -27,20 1,28 28,20 38,0", "14,-11 -12,
           "14,-11 20,-24", "-12,-11 -17,-25", "-21,0 -38,0", "-12,11 -17,24", "14,11 20,24",
           "38,-6 50,-11 60,-2 52,8 38,6", "51,-4 52,-3", "24,-23 36,-45 18,-60 7,-29", "24,22 36,44 18,59 7,28",
           "-30,-17 -46,-28 -51,-17 -37,-7", "-30,17 -46,28 -51,17 -37,7"]
-CHICKEN_SUB = ["-50,2 -42,-14 -12,-20 14,-20 22,-30 34,-35 46,-28 49,-14 46,4 34,17 8,22 -22,20 -42,13 -50,2",     # body and head
-               "-26,-19 -24,-30 -8,-30 -6,-20", "-16,-30 -16,-42 -16,-42 -6,-42",                    # tower, periscope
-               "-50,2 -57,2", "-57,2 -63,-9 -57,-10 -57,2 -57,2 -63,13 -57,14 -57,2",                # propeller
-               "49,-20 62,-14 62,-14 48,-9"]                                                        # beak
-CHICKEN_REDS = ["23,-31 20,-42 28,-37 28,-37 33,-47 37,-37 37,-37 46,-42 44,-30", "49,-8 54,1 47,2 46,-6"]      # comb, wattle
-CHICKEN_ROUNDS = [(-26, 0, 5.5), (-6, 1, 5.5), (14, 2, 5.5), (37, -20, 4.5), (38, -20, .8)]          # three portholes and an eye
+REEF_FISH = ["40,1 28,-13 6,-20 -16,-13 -30,-2 -30,-2 -46,-13 -46,-13 -42,0 -46,13 -46,13 -30,3 -30,3 -14,14 8,19 28,13 40,1",
+             "14,-19 2,-29 -14,-24 -14,-14", "2,19 -6,27 -12,15", "18,-16 13,0 18,16", "4,2 -7,-3 -8,7 4,2", "27,-5 28,-4", "39,4 32,6"]
 SMALL_FISH = ["12,0 2,-6 -8,0 -16,-6 -16,-6 -15,6 -15,6 -8,0 2,6 12,0"]
 
 CSS = f"""
@@ -38,12 +34,8 @@ path{{fill:none;stroke-linecap:round;stroke-linejoin:round}}.ink{{stroke:{INK}}}
 @keyframes flick{{0%{{visibility:visible}}33.3%,100%{{visibility:hidden}}}}
 .f0,.f1,.f2{{visibility:hidden;animation:flick 1.2s step-end infinite}}.f1{{animation-delay:-.8s}}.f2{{animation-delay:-.4s}}
 @keyframes drift{{50%{{transform:translateX(14px)}}}}.drift{{animation:drift 9s ease-in-out infinite}}
-@keyframes bob{{50%{{transform:translateY(3px)}}}}.bob{{animation:bob 5s ease-in-out infinite}}
-@keyframes cruise{{50%{{transform:translate(100px,2px)}}}}.cruise{{animation:cruise 26s ease-in-out infinite}}}}
+@keyframes bob{{50%{{transform:translateY(3px)}}}}.bob{{animation:bob 5s ease-in-out infinite}}}}
 """
-
-
-BUBBLES = [(-76, -6, 3.5), (-86, -18, 2.5)]
 
 
 class Drawing:
@@ -121,9 +113,7 @@ def page(cfg, mood, sea, weeks, total):
             y += 27
     parts += [write("Also", 36, y, size, rng, "blue"), write(award["title"], column, y, size, rng)]
 
-    sub = [sketch(CHICKEN_SUB, rng, 520, 438), sketch([ring(*c) for c in CHICKEN_ROUNDS], rng, 520, 438, width=1.9, wobble=.3),
-           sketch(CHICKEN_REDS, rng, 520, 438, colour="red"), sketch([ring(*c) for c in BUBBLES], rng, 520, 438, colour="blue", width=1.5, wobble=.4)]
-    parts.append(f'<g class="cruise">{"".join(sub)}</g>')
+    parts.append(f'<g class="drift">{sketch(REEF_FISH, rng, 560, 428, flip=True)}</g>')
 
     top = max(max(c for _, c in weeks), 1)
     gap = 820 / max(len(weeks) - 1, 1)
