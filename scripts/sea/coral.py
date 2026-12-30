@@ -74,5 +74,5 @@ def seedling(rng):
 
 
 def grow(rng, h, c):
-    kinds = [brain, tubes] if h < 45 else [branching, tubes, fan] if h < 100 else [branching, tubes, branching]
+    kinds = [brain, tubes, branching, fan] if h < 45 else [branching, tubes, fan] if h < 100 else [branching, tubes, branching]
     return rng.choice(kinds)(rng, h, c)

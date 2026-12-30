@@ -1,10 +1,10 @@
 """The colour of the ocean at any depth, for each time of day in Malé."""
 from .draw import mix
 
-WATERLINE = 190
+WATERLINE = 92
 
 # Pixels below the waterline -> colour.
-DEPTHS = [0, 120, 330, 700, 1300, 2000, 2800]
+DEPTHS = [0, 45, 125, 220, 330, 440, 600]
 
 MOODS = {
     "dawn": dict(

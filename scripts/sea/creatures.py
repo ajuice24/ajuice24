@@ -195,19 +195,6 @@ def manta():
         + '<circle cx="-40" cy="-58" r="4" fill="#030a14"/><circle cx="40" cy="-58" r="4" fill="#030a14"/>'
 
 
-def jellyfish(tint, i):
-    pale = mix(tint, "#ffffff", .65)
-    defs = gradient(f"j{i}", [(0, pale, .95), (.6, tint, .75), (1, tint, .35)])
-    halo = f'<radialGradient id="h{i}"><stop offset="0" stop-color="{tint}" stop-opacity=".5"/><stop offset="1" stop-color="{tint}" stop-opacity="0"/></radialGradient>'
-    threads = "".join(line(f"M{x} 2C{x - 8} 24 {x + 9} 40 {x} 62S{x + 6} 84 {x - 2} {92 - abs(x) * .4:.0f}", tint, 1.6, opacity=.75)
-                      for x in (-34, -22, 22, 34))
-    arms = "".join(path(taper([(x, 0), (x - 7, 20), (x + 7, 40), (x - 4, 62), (x + 2, 78)], 11, 2, 5), pale, opacity=.55) for x in (-9, 0, 9))
-    return f'<defs>{defs}{halo}</defs><circle cy="-8" r="84" fill="url(#h{i})"/>' + g(threads + arms, cls="trail") + g(
-        path("M-45 2C-50 -60 50 -60 45 2C36 11 26 0 15 8C6 13 -6 13 -15 8C-26 0 -36 11 -45 2Z", f"url(#j{i})")
-        + line("M-15 -14A8 8 0 1 1 -1 -14M1 -14A8 8 0 1 1 15 -14", pale, 2.600, opacity=.9)
-        + line("M-32 -16C-28 -34 -14 -42 2 -42", "#fff", 3.500, opacity=.75), cls="pulse")
-
-
 def rov():
     """An underwater robot carrying the gold cube."""
     defs = gradient("rf", [(0, "#ffd84a"), (1, "#f08c1e")]) + gradient("gc", [(0, "#fff2a8"), (1, "#f2b01e")]) \

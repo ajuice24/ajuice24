@@ -118,14 +118,3 @@ def text(s, x, y, size, fill="#fff", weight=9, anchor="start", opacity=1):
     return (f'<g transform="translate({n(x)} {n(y)}) scale({k:.4f})" fill="none" stroke="{fill}" stroke-width="{weight}" '
             f'stroke-linecap="round" stroke-linejoin="round"' + (f' opacity="{opacity}"' if opacity != 1 else "")
             + f">{body}</g>")
-
-
-def wrap(s, limit, size, weight=9):
-    rows = [""]
-    for word in s.replace(" & ", "\u00a0&\u00a0").split(" "):     # keep "Grand & Spa" together
-        trial = f"{rows[-1]} {word}".strip()
-        if rows[-1] and width(trial, size, weight) > limit:
-            rows.append(word)
-        else:
-            rows[-1] = trial
-    return rows

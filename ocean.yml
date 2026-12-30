@@ -2,8 +2,7 @@
 
 github: ajuice24
 name: Ajmal
-line: Mohamed Ajmal Ahmed
-role: Full-stack developer at MindCo, Malé
+line: Mohamed Ajmal Ahmed, full-stack developer at MindCo, Malé
 
 # Where the light, the waves and the water temperature come from.
 sea:
@@ -12,53 +11,28 @@ sea:
   longitude: 73.51
   utc_offset: 5
 
-# Each project is a stop on the way down.
-# creature: tuna | turtle | surgeonfish | whaleshark | octopus
-projects:
-  - title: From Maldives
-    text: Products and articles for the Maldives fisheries sector.
-    creature: tuna
-    depth: 5
-    url: https://frommaldives.mv/
-
-  - title: Ataraxis Grand & Spa
-    text: Rooms, diving trips and tours for a hospitality brand.
-    creature: turtle
-    depth: 12
-    url: https://www.ataraxisgrandandspa.com/
-
-  - title: IGMH
-    text: Services, doctors and facilities on a custom CMS.
-    creature: surgeonfish
-    depth: 18
-    url: https://www.igmh.gov.mv/
-
-  - title: Space Explorer
-    text: A 3D space simulation in the browser, built with Three.js.
-    creature: whaleshark
-    depth: 25
-    url: https://space-explorerr.vercel.app/
-
-  - title: Sahana
-    text: Disaster and emergency management in one place. My final-year project.
-    creature: octopus
-    depth: 32
-
+# Each group is a train of skills towed across the page by an animal.
+# animal: whaleshark | turtle | tuna | surgeonfish | octopus
 skills:
-  title: What I build with
-  depth: 60
-  items: [React, Next.js, TypeScript, Tailwind, React Native, Hono, PostgreSQL, Payload, Docker, Three.js]
+  - title: Frontend
+    animal: whaleshark
+    items: [React, Next.js, TypeScript, JavaScript, TanStack, Tailwind CSS, Three.js, React Native, Expo, HTML, CSS]
+
+  - title: Backend
+    animal: turtle
+    items: [Hono, NestJS, Node.js, TanStack Start, Laravel, PostgreSQL, Payload CMS, Strapi]
+
+  - title: Tools and more
+    animal: tuna
+    items: [Docker, Git, GitHub Actions, Vercel, Blender, Networking, Robotics]
 
 award:
   title: Gold, MNU Robotics Hackathon
-  text: Built a cube-collector robot in 2025. Led mechanical design and control logic.
-  depth: 90
+  text: Built a cube-collector robot
 
 # One coral per week, grown from the GitHub contribution calendar.
 reef:
-  title: The reef grows when I code
   weeks: 20
-  depth: 120
 
 contact:
   - title: Email me
