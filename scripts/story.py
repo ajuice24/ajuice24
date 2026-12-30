@@ -3,7 +3,6 @@ from datetime import datetime, timedelta, timezone
 
 USER = os.getenv("GH_USER", "ajuice24")
 NOW = datetime.now(timezone(timedelta(hours=5)))
-INK, RED, PAPER = "#2b2a28", "#d9483b", "#f6efdf"
 
 def pushes_this_week():
     req = urllib.request.Request(f"https://api.github.com/users/{USER}/events/public?per_page=100",
@@ -17,68 +16,87 @@ def pushes_this_week():
     week = datetime.now(timezone.utc) - timedelta(days=7)
     return sum(e["type"] == "PushEvent" and datetime.fromisoformat(e["created_at"].replace("Z", "+00:00")) > week for e in events)
 
-def hero(x, y):  # the little character
-    return (f'<g transform="translate({x} {y})"><g class="bob"><circle cy="-52" r="14" fill="{PAPER}"/>'
-            '<path d="M-13 -58 q6 -18 26 -4 q-12 -2 -26 4z" fill="#2b2a28"/>'
-            '<path d="M0 -38 V-8 M0 -30 l-17 14 M0 -30 l19 8 M0 -8 l-11 24 M0 -8 l13 24"/>'
-            f'<path d="M-6 -38 h13 M5 -37 q16 3 25 -4" stroke="{RED}" stroke-width="5"/></g></g>')
+C = {"k":"#1a1433","s":"#f2b98b","r":"#ff4d6d","b":"#3fb8ff","w":"#ffffff","y":"#ffd23f","g":"#8a93b8","d":"#4a4e7a","t":"#2ee6a6"}
 
-def chapter(i, title, line, art):
-    y = 170 + i * 215
-    side = 40 if i % 2 == 0 else 320
-    art_x = 330 if i % 2 == 0 else 30
-    return (f'<g class="page" style="animation-delay:{0.5 + i * 0.9}s">'
-            f'<text x="{side}" y="{y+40}" class="small" fill="{RED}">chapter {i+1}</text>'
-            f'<text x="{side}" y="{y+75}" class="head">{title}</text>'
-            + "".join(f'<text x="{side}" y="{y+108+n*24}" class="body">{t}</text>' for n, t in enumerate(line))
-            + f'<g transform="translate({art_x} {y})" class="ink"><g filter="url(#sketch)">{art}</g></g></g>')
+def px(rows, x, y, z):  # pixel sprite from text rows
+    return "".join(f'<rect x="{x+i*z}" y="{y+j*z}" width="{z}" height="{z}" fill="{C[c]}"/>'
+                   for j, row in enumerate(rows) for i, c in enumerate(row) if c in C)
 
-desk = ('<path d="M30 130 H220 M45 130 V170 M205 130 V170 M130 128 l10 -45 h55 l-10 45z"/>'
-        + hero(75, 140) + '<path d="M150 45 q0 -30 25 -30 t15 35 l-4 10 h-18z" fill="#ffd66b"/><path d="M158 70 h16"/>')
-blocks = ('<rect x="125" y="125" width="50" height="40"/><rect x="180" y="125" width="50" height="40"/>'
-          '<rect x="152" y="80" width="50" height="40"/><rect x="100" y="45" width="50" height="35" transform="rotate(-12 125 62)"/>'
-          + hero(55, 148) + '<text x="177" y="60" class="head">15+</text>')
-robot = ('<rect x="125" y="90" width="70" height="55" rx="8"/><circle cx="142" cy="155" r="11"/><circle cx="180" cy="155" r="11"/>'
-         '<path d="M160 90 V70 M195 115 h20 v-12 m0 12 v12"/><circle cx="160" cy="65" r="5"/><rect x="216" y="104" width="22" height="22"/>'
-         f'<circle cx="145" cy="112" r="5"/><circle cx="175" cy="112" r="5"/><circle cx="90" cy="45" r="19" fill="#ffd66b"/><path d="M80 10 l10 17 l10 -17" stroke="{RED}"/>'
-         + hero(55, 148))
-city = ('<path d="M10 165 H260 M100 165 V75 h55 V165 M165 165 V40 h55 V165"/>'
-        '<path d="M113 92 h10 M135 92 h10 M113 115 h10 M135 115 h10 M178 58 h10 M198 58 h10 M178 85 h10 M198 85 h10 M178 112 h10 M198 112 h10"/>'
-        f'<path d="M192 40 V8 l30 9 l-30 9" fill="{RED}"/>' + hero(50, 148))
+top = ["..kkkk..", ".kkkkkk.", ".kssssk.", ".sskssk.", "..ssss..", ".rrrrr..", "rr.bbbb.", "..sbbbbs", "...bbbb."]
+hero = ('<g class="f1">' + px(top + ["...k..k.", "..k....k", ".kk....kk"], 180, 188, 6) + '</g>'
+        '<g class="f2">' + px(top + ["....kk..", "....kk..", "....kkk."], 180, 188, 6) + '</g>')
+
+computer = px(["kkkkkkkkkk","kttttttttk","ktwwtttttk","kttttwwwtk","ktwwwttttk","kkkkkkkkkk","....gg....","..gggggg.."], 690, 196, 8)
+tower = px(["....yy....","....yy....","..rrrbbb..","..rrrbbb..","tttyyyrrrr","tttyyyrrrr"], 685, 212, 8)
+robot = px(["....y.....","....g.....",".gggggggg.",".gkwggkwg.",".gggggggg.",".gddddddgyy",".gggggggg.yy","..kk..kk.."], 680, 196, 8) + px([".yyy.","yywyy","yyyyy",".yyy."], 720, 130, 7)
+office = px(["....krrr....","....krr.....","....k.......","dddddddddddd","dyyddyyddyyd","dddddddddddd","dyyddwwddyyd","dddddddddddd","dyyddyyddwwd","dddddddddddd","dwwddkkddyyd","dddddkkddddd"], 680, 164, 8)
 
 months = max(1, (NOW.year - 2026) * 12 + NOW.month - 8 + 1)
 n = pushes_this_week()
-today = f"{n} new public push{'es' if n != 1 else ''} this week" if n else "quietly at work this week"
+today = f"{n} public push{'es' if n != 1 else ''} this week" if n else "quietly shipping"
 
-pages = "".join([
-    chapter(0, "A curious start", ["2023. Computer Science", "at Maldives National", "University."], desk),
-    chapter(1, "Learning to build", ["Intern, then developer", "at Loopcraft, block", "by block."], blocks),
-    chapter(2, "The robot wins", ["2025. A cube-collecting", "robot takes gold at the", "MNU hackathon."], robot),
-    chapter(3, "Bigger things", ["Graduated in 2026.", "Now building government", "platforms at MindCo."], city),
-])
+chapters = [
+    ("2023 · THE SPARK", "Computer Science at", "Maldives National University", computer),
+    ("2024 · THE BUILDER", "Intern, then developer", "at Loopcraft. 15+ projects", tower),
+    ("2025 · THE ROBOT", "A cube-collecting robot", "wins hackathon GOLD", robot),
+    ("NOW · THE QUEST", f"MindCo, month {months}", today, office),
+]
+W = 900
+world = "".join(
+    f'<g transform="translate({i*W} 0)"><rect x="290" y="62" width="350" height="100" fill="#1a1433" stroke="#fff" stroke-width="4"/>'
+    f'<text x="308" y="94" fill="#ffd23f" style="font-size:22px">{t}</text><text x="308" y="124">{a}</text><text x="308" y="147">{b}</text>{art}</g>'
+    for i, (t, a, b, art) in enumerate(chapters))
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1140" width="600" height="1140">
+stars = "".join(f'<rect x="{(i*137)%900}" y="{(i*53)%130}" width="3" height="3" fill="#fff" opacity=".7"/>' for i in range(40))
+def hills(y, colour, cls):
+    blocks = "".join(f'<rect x="{x}" y="{y - (0, 24, 48, 24)[(x//60)%4]}" width="60" height="120" fill="{colour}"/>' for x in range(0, 1200, 60))
+    return f'<g class="{cls}">{blocks}</g>'
+ground = "".join(f'<rect x="{x}" y="260" width="30" height="8" fill="#2ee6a6"/><rect x="{x+10}" y="282" width="12" height="8" fill="#7a4b6a"/>' for x in range(0, 960, 30))
+
+svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" shape-rendering="crispEdges">
 <style>
-text{{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',cursive;fill:{INK};stroke:none}}
-.head{{font-size:25px;font-weight:bold}} .body{{font-size:17px}} .small{{font-size:15px;fill:{RED}}}
-.ink{{fill:none;stroke:{INK};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}}
-.page{{opacity:0;animation:in .8s forwards}} @keyframes in{{to{{opacity:1}}}}
-.bob{{animation:bob 1.6s ease-in-out infinite}} @keyframes bob{{50%{{transform:translateY(-4px)}}}}
-.trail{{animation:walk 1.5s linear infinite}} @keyframes walk{{to{{stroke-dashoffset:-36}}}}
+text{{font:bold 17px ui-monospace,Menlo,Consolas,monospace;fill:#fff}}
+#world{{animation:tour 24s ease-in-out infinite}}
+@keyframes tour{{0%,19%{{transform:translateX(0)}}25%,44%{{transform:translateX(-900px)}}50%,69%{{transform:translateX(-1800px)}}75%,95%{{transform:translateX(-2700px)}}100%{{transform:translateX(0)}}}}
+.f1,.f2{{animation:step .4s steps(1) infinite}} .f2{{animation-delay:-.2s}} @keyframes step{{50%{{opacity:0}}}}
+.far{{animation:far 30s linear infinite}} .near{{animation:far 12s linear infinite}} @keyframes far{{to{{transform:translateX(-240px)}}}}
+.floor{{animation:floor .4s linear infinite}} @keyframes floor{{to{{transform:translateX(-30px)}}}}
 </style>
-<defs><filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
-<feTurbulence baseFrequency=".03" numOctaves="2" seed="1"><animate attributeName="seed" values="1;5;9" dur=".6s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence>
-<feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
-<rect width="600" height="1140" rx="14" fill="{PAPER}"/>
-<rect x="14" y="14" width="572" height="1112" rx="8" class="ink" filter="url(#sketch)"/>
-<text x="300" y="80" text-anchor="middle" style="font-size:40px;font-weight:bold">The Story of Ajmal</text>
-<text x="300" y="115" text-anchor="middle" class="body">a developer from the Maldives</text>
-<path class="trail" d="M300 140 C330 260 270 330 300 455 S270 650 300 770 S330 950 300 1035" fill="none" stroke="{RED}" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity=".45"/>
-{pages}
-<text x="300" y="1070" text-anchor="middle" class="head">to be continued...</text>
-<text x="300" y="1102" text-anchor="middle" class="small">month {months} at MindCo · {today}</text>
-</svg>'''
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1145"/><stop offset=".6" stop-color="#7b2d8e"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>
+<rect width="900" height="300" fill="url(#sky)"/>{stars}
+{hills(210, "#4b2470", "far")}{hills(248, "#33195a", "near")}
+<rect y="260" width="900" height="40" fill="#4a2545"/><g class="floor">{ground}</g>
+<g id="world">{world}</g>{hero}
+<text x="24" y="34" style="font-size:20px">THE STORY OF AJMAL</text>
+</svg>"""
+
+page = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Story of Ajmal</title>
+<style>body{margin:0;background:#1a1433;color:#fff;font:bold 15px monospace;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+main{max-width:1100px;margin:auto;padding:12px}button{font:inherit;margin:6px;padding:14px 20px;background:#ffd23f;border:0;border-bottom:4px solid #b8860b;cursor:pointer}
+#world{animation:none!important}.idle .f1,.idle .f2,.idle .far,.idle .near,.idle .floor{animation-play-state:paused}.idle .f2{opacity:0}</style>
+<main><div id="game" class="idle">SVG</div>
+<p>Hold ← → or the buttons to walk</p>
+<button data-d="-1">◀ BACK</button><button data-d="1">WALK ▶</button>
+<div><button data-c="0">2023</button><button data-c="1">2024</button><button data-c="2">2025</button><button data-c="3">NOW</button></div></main>
+<script>
+const game=document.getElementById('game'),world=document.getElementById('world');
+let x=0,dir=0,goal=null;
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){dir=d;goal=null;e.preventDefault()}});
+addEventListener('keyup',()=>dir=0);
+document.querySelectorAll('[data-d]').forEach(b=>{b.onpointerdown=()=>{dir=+b.dataset.d;goal=null};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>dir=0});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>goal=b.dataset.c*900);
+(function loop(){
+ let d=dir;
+ if(goal!==null){d=Math.sign(goal-x);if(Math.abs(goal-x)<15){x=goal;goal=null;d=0}}
+ x=Math.min(2700,Math.max(0,x+d*(goal===null?7:15)));
+ world.setAttribute('transform','translate('+(-x)+' 0)');
+ game.classList.toggle('idle',!d);
+ requestAnimationFrame(loop)
+})();
+</script>""".replace("SVG", svg, 1)
 
 os.makedirs("dist", exist_ok=True)
-with open("dist/story.svg", "w", encoding="utf-8") as f:
-    f.write(svg)
+for name, content in (("story.svg", svg.replace('width="100%"', 'width="900" height="300"')), ("index.html", page)):
+    with open(f"dist/{name}", "w", encoding="utf-8") as f:
+        f.write(content)
